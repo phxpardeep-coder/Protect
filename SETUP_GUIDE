@@ -1,0 +1,401 @@
+\ud83d\ude80 Complete Setup Guide - Telegram Channel Protection Bot
+
+This guide will walk you through every step of setting up your Channel Protection Bot.
+
+
+\ud83d\udccb Table of Contents
+1. [Prerequisites](#prerequisites)
+2. [Getting Your Bot Token](#getting-your-bot-token)
+3. [Installing the Bot](#installing-the-bot)
+4. [Configuring the Bot](#configuring-the-bot)
+5. [Running the Bot](#running-the-bot)
+6. [Adding Bot to Your Channel](#adding-bot-to-your-channel)
+7. [Testing the Bot](#testing-the-bot)
+8. [Keeping Bot Running 24/7](#keeping-bot-running-247)
+
+
+⸻
+
+
+Prerequisites
+
+Before you start, make sure you have:
+
+• \u2705 A computer with internet connection
+• \u2705 Python 3.8 or higher installed
+• \u2705 A Telegram account
+• \u2705 A Telegram channel where you are the owner/admin
+
+
+Checking Python Version
+
+Open terminal/command prompt and run:
+
+python --version
+
+or
+
+python3 --version
+
+
+If you don't have Python, download it from [python.org](https://www.python.org/downloads/)
+
+
+⸻
+
+
+Getting Your Bot Token
+
+Step 1: Open BotFather
+1. Open Telegram
+2. Search for `@BotFather`
+3. Start a chat with BotFather
+
+
+Step 2: Create New Bot
+1. Send `/newbot` to BotFather
+2. BotFather will ask for a name - enter: `My Channel Protector`
+3. BotFather will ask for a username - enter: `YourName_ChannelProtector_Bot` (must end with 'bot')
+4. BotFather will give you a token that looks like:
+```
+1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
+```
+5. **SAVE THIS TOKEN** - you'll need it later!
+
+
+Step 3: Configure Bot Settings
+
+Send these commands to BotFather:
+
+1. `/setdescription` - Set a description for your bot
+2. `/setabouttext` - Set about text
+3. `/setuserpic` - Upload a profile picture (optional)
+
+
+⸻
+
+
+Installing the Bot
+
+Step 1: Download Bot Files
+1. Download all the bot files to a folder on your computer
+2. Create a folder named `channel_protection_bot`
+3. Place all files in this folder
+
+
+Step 2: Install Required Libraries
+
+Open terminal/command prompt in the bot folder and run:
+
+
+**On Windows:**
+
+pip install -r requirements.txt
+
+
+**On Mac/Linux:**
+
+pip3 install -r requirements.txt
+
+
+This will install:
+• `python-telegram-bot` - For bot functionality
+• `python-dotenv` - For environment variables
+
+
+⸻
+
+
+Configuring the Bot
+
+Step 1: Create .env File
+1. Copy `.env.example` to `.env`:
+
+
+**On Windows:**
+
+copy .env.example .env
+
+
+**On Mac/Linux:**
+
+cp .env.example .env
+
+
+Step 2: Add Your Bot Token
+1. Open `.env` file in a text editor
+2. Replace `your_bot_token_here` with your actual bot token:
+```
+BOT_TOKEN=1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
+```
+3. Save the file
+
+
+Step 3: (Optional) Add Your User ID
+
+To receive notifications, add your Telegram user ID:
+
+OWNER_ID=123456789
+
+
+To find your user ID:
+1. Search for `@userinfobot` on Telegram
+2. Start the bot
+3. It will show your user ID
+
+
+⸻
+
+
+Running the Bot
+
+Step 1: Start the Bot
+
+In terminal/command prompt, run:
+
+
+**On Windows:**
+
+python bot.py
+
+
+**On Mac/Linux:**
+
+python3 bot.py
+
+
+Step 2: Verify Bot is Running
+
+You should see:
+
+Bot is starting...
+Press Ctrl+C to stop the bot
+
+
+Step 3: Test Bot in Private Chat
+1. Open Telegram
+2. Search for your bot username
+3. Send `/start`
+4. You should see the welcome message with buttons
+
+
+⸻
+
+
+Adding Bot to Your Channel
+
+Step 1: Open Your Channel
+1. Go to your Telegram channel
+2. Click on the channel name at the top
+3. Click on "Administrators"
+
+
+Step 2: Add Bot as Administrator
+1. Click "Add Administrator"
+2. Search for your bot username
+3. Select your bot
+
+
+Step 3: Grant Permissions
+
+Enable these permissions:
+
+• \u2705 **Change Channel Info**
+• \u2705 **Delete Messages**
+• \u2705 **Ban Users**
+• \u2705 **Invite Users via Link**
+• \u2705 **Pin Messages**
+• \u2705 **Manage Video Chats**
+• \u2705 **Add New Admins** \u26a0\ufe0f **VERY IMPORTANT!**
+• \u2705 **Remain Anonymous** (optional)
+
+
+Step 4: Save
+
+Click "Done" to save the permissions.
+
+
+⸻
+
+
+Testing the Bot
+
+Test 1: Promote Command
+1. In your channel, send:
+```
+/promote @username
+```
+(Replace `@username` with an actual Telegram username)
+
+2. The bot should respond:
+```
+\u2705 PROMOTED 123456789 As An Admin.
+```
+
+
+Test 2: Demote Command
+1. In your channel, send:
+```
+/demote @username
+```
+
+2. The bot should respond:
+```
+\u2705 DEMOTED 123456789 From Admin Role.
+```
+
+
+Test 3: Auto-Demotion (Advanced)
+1. Promote a test user using the bot
+2. Have that user kick another member
+3. The bot should automatically demote them and send a notification
+
+
+⸻
+
+
+Keeping Bot Running 24/7
+
+Your bot needs to run continuously to monitor admin actions. Here are options:
+
+
+Option 1: Using Screen (Linux/Mac)
+
+screen -S channelbot
+python3 bot.py
+# Press Ctrl+A then D to detach
+
+
+To reattach:
+
+screen -r channelbot
+
+
+Option 2: Using tmux (Linux/Mac)
+
+tmux new -s channelbot
+python3 bot.py
+# Press Ctrl+B then D to detach
+
+
+To reattach:
+
+tmux attach -t channelbot
+
+
+Option 3: Using nohup (Linux/Mac)
+
+nohup python3 bot.py > bot.log 2>&1 &
+
+
+To stop:
+
+ps aux | grep bot.py
+kill [PID]
+
+
+Option 4: Cloud Hosting (Recommended)
+
+Deploy on:
+• **Heroku** (Free tier available)
+• **Railway** (Free tier available)
+• **PythonAnywhere** (Free tier available)
+• **AWS EC2** (Free tier for 1 year)
+• **Google Cloud** (Free tier available)
+• **DigitalOcean** ($5/month)
+
+
+Option 5: VPS Hosting
+
+Rent a VPS from:
+• DigitalOcean
+• Linode
+• Vultr
+• Hetzner
+
+
+⸻
+
+
+\ud83c\udfaf Quick Start Checklist
+• Python 3.8+ installed
+• Bot token obtained from BotFather
+• Bot files downloaded
+• Dependencies installed (`pip install -r requirements.txt`)
+• `.env` file created with bot token
+• Bot running (`python bot.py`)
+• Bot tested in private chat (`/start`)
+• Bot added to channel as admin
+• All permissions granted (especially "Add New Admins")
+• Promote command tested
+• Demote command tested
+
+
+⸻
+
+
+\ud83c\udd98 Common Issues
+
+Issue: "BOT_TOKEN environment variable not set"
+
+**Solution:** Make sure you created `.env` file with your bot token.
+
+
+Issue: Bot doesn't respond in channel
+
+**Solution:** 
+1. Check if bot is running
+2. Verify bot is admin in channel
+3. Make sure you're using commands in the channel, not in private chat
+
+
+Issue: Can't promote users
+
+**Solution:**
+1. Ensure bot has "Add New Admins" permission
+2. Check if username is correct
+3. Verify user is a member of the channel
+
+
+Issue: Auto-demotion not working
+
+**Solution:**
+1. Make sure you promoted the admin using `/promote` command
+2. Verify bot is still running
+3. Check bot has necessary permissions
+
+
+⸻
+
+
+\ud83d\udcde Need Help?
+
+If you're still having issues:
+
+1. Check the `README.md` file
+2. Review the bot logs for errors
+3. Make sure all steps were followed correctly
+4. Verify Python version is 3.8+
+5. Check internet connection
+
+
+⸻
+
+
+\ud83c\udf89 Success!
+
+If everything is working:
+• \u2705 Bot responds to `/start`
+• \u2705 Bot can promote users
+• \u2705 Bot can demote users
+• \u2705 Bot monitors admin actions
+• \u2705 Bot auto-demotes risky admins
+
+
+**Congratulations! Your Channel Protection Bot is now active!** \ud83d\udee1\ufe0f
+
+
+⸻
+
+
+**Keep your channel safe!** \ud83d\udd12

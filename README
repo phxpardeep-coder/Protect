@@ -1,0 +1,230 @@
+\ud83d\udee1\ufe0f Telegram Channel Protection Bot
+
+A powerful Telegram bot that helps you manage channel admins and automatically protects your channel from risky admin behavior.
+
+
+\u2728 Features
+• **Promote/Demote Admins**: Easily promote or demote users as channel admins
+• **Auto-Protection**: Automatically demotes admins who kick members without permission
+• **Admin Tracking**: Keeps track of all admins promoted through the bot
+• **Action Logging**: Logs all admin actions for accountability
+• **User-Friendly Interface**: Beautiful inline keyboard buttons for easy navigation
+• **Real-time Monitoring**: Monitors admin actions in real-time
+
+
+\ud83c\udfaf How It Works
+1. **Add Bot to Channel**: Make the bot an admin in your channel with necessary permissions
+2. **Promote Admins**: Use `/promote @username` to promote users as admins
+3. **Auto-Protection**: If any promoted admin kicks a member, they will be automatically demoted
+4. **Notifications**: Get instant notifications when an admin is demoted
+
+
+\ud83d\udccb Prerequisites
+• Python 3.8 or higher
+• A Telegram Bot Token (get it from [@BotFather](https://t.me/BotFather))
+• Basic knowledge of running Python scripts
+
+
+\ud83d\ude80 Installation
+
+Step 1: Clone or Download
+
+Download all the bot files to your computer.
+
+
+Step 2: Install Dependencies
+
+pip install -r requirements.txt
+
+
+Step 3: Configure Bot Token
+1. Copy `.env.example` to `.env`:
+
+cp .env.example .env
+
+1. Edit `.env` and add your bot token:
+
+BOT_TOKEN=1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
+
+
+Step 4: Run the Bot
+
+python bot.py
+
+
+\ud83d\udcf1 Bot Commands
+
+User Commands
+• `/start` - Show welcome message and main menu
+• `/help` - Display usage guide and available commands
+
+
+Admin Commands (Use in Channel)
+• `/promote @username` - Promote a user to admin in your channel
+• `/promote username` - Promote a user (without @)
+• `/demote @username` - Demote a user from admin in your channel
+• `/demote username` - Demote a user (without @)
+
+
+\ud83d\udd27 Setup Guide
+
+1. Create Your Bot
+1. Open Telegram and search for [@BotFather](https://t.me/BotFather)
+2. Send `/newbot` command
+3. Follow the instructions to create your bot
+4. Copy the bot token provided by BotFather
+
+
+2. Add Bot to Your Channel
+1. Go to your Telegram channel
+2. Click on channel name \u2192 Administrators \u2192 Add Administrator
+3. Search for your bot and add it
+4. Grant the following permissions:
+- \u2705 Change Channel Info
+- \u2705 Delete Messages
+- \u2705 Invite Users via Link
+- \u2705 Add New Admins (IMPORTANT!)
+- \u2705 Manage Messages
+
+
+3. Start Using the Bot
+1. In your channel, send: `/promote @username`
+2. The bot will promote the user as an admin
+3. If that admin kicks any member, they will be automatically demoted!
+
+
+\ud83d\udcd6 Usage Examples
+
+Promoting an Admin
+
+In your channel, type:
+
+/promote @john_doe
+
+
+Response:
+
+\u2705 PROMOTED 123456789 As An Admin.
+
+
+Demoting an Admin
+
+In your channel, type:
+
+/demote @john_doe
+
+
+Response:
+
+\u2705 DEMOTED 123456789 From Admin Role.
+
+
+Auto-Demotion
+
+When a promoted admin kicks a member:
+
+\u26a0\ufe0f Admin Demoted
+
+Reason: Kicked member 987654321
+Admin ID: 123456789
+In Chat: Helplothe 2 (-1001234567890)
+
+
+\ud83d\uddc4\ufe0f Database
+
+The bot uses SQLite database to store:
+• Promoted admins information
+• Admin actions log
+• Channel configurations
+
+
+Database file: `bot_database.db`
+
+
+\ud83c\udfa8 Customization
+
+Changing Bot Messages
+
+Edit the text in `bot.py`:
+• Welcome message: Search for `welcome_text` in `start()` function
+• Help message: Search for `help_text` in `help_command()` function
+• Button labels: Search for `InlineKeyboardButton` instances
+
+
+Adjusting Admin Permissions
+
+In `promote_command()` function, modify the permissions:
+
+await context.bot.promote_chat_member(
+    chat_id=chat.id,
+    user_id=target_user_id,
+    can_manage_chat=True,        # Change to False to disable
+    can_delete_messages=True,    # Change to False to disable
+    can_restrict_members=True,   # Change to False to disable
+    # ... more permissions
+)
+
+
+\ud83d\udd12 Security Features
+1. **Permission Checks**: Verifies user permissions before executing commands
+2. **Database Tracking**: Maintains records of all promoted admins
+3. **Action Logging**: Logs all admin actions for audit purposes
+4. **Auto-Protection**: Automatically demotes risky admins
+
+
+\ud83d\udc1b Troubleshooting
+
+Bot doesn't respond to commands
+• Make sure the bot is running (`python bot.py`)
+• Check if BOT_TOKEN is correctly set in `.env` file
+• Verify the bot is added as admin in your channel
+
+
+Can't promote users
+• Ensure bot has "Add New Admins" permission
+• Check if the username is correct
+• Verify the user is a member of the channel
+
+
+Auto-demotion not working
+• Make sure you promoted the admin using this bot's `/promote` command
+• Check if bot has necessary permissions
+• Verify the bot is still running
+
+
+\ud83d\udcdd Notes
+• Only admins promoted through this bot will be auto-demoted
+• The bot must be running continuously to monitor admin actions
+• Keep your bot token secret and never share it
+• Regular backups of `bot_database.db` are recommended
+
+
+\ud83e\udd1d Support
+
+If you encounter any issues:
+1. Check the troubleshooting section
+2. Review the bot logs for error messages
+3. Ensure all permissions are correctly set
+4. Verify your Python version is 3.8+
+
+
+\ud83d\udcc4 License
+
+This bot is provided as-is for educational and personal use.
+
+
+\ud83c\udf1f Features Coming Soon
+• Multi-language support
+• Custom admin permissions
+• Scheduled admin reviews
+• Advanced analytics dashboard
+• Integration with other bots
+
+
+⸻
+
+
+**Made with \u2764\ufe0f for Telegram Channel Owners**
+
+
+Keep your channel safe from risky admins! \ud83d\udee1\ufe0f
